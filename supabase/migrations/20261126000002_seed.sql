@@ -103,7 +103,7 @@ insert into public.products (
 (
   'white-henna',
   (select id from public.categories where slug = 'natural-skincare'),
-  'حنة بيضاء', 'White Henna',
+  'الحنة البيضاء', 'White Henna',
   'سر التفتيح والنعومة في الخلطات المغربية', 'The Moroccan secret for brightening and softness',
   'الحنة البيضاء المغربية بتوحد لون البشرة وبتفتح الأماكن الغامقة بالتدريج، وبتسيب الجسم ناعم ومنتعش. مثالية قبل المناسبات والعرايس.',
   'Moroccan white henna gently evens out skin tone and gradually brightens darker areas, leaving your body soft and refreshed. Perfect before special occasions and for brides.',
@@ -127,9 +127,21 @@ insert into public.products (
   120, null, 80, false, 4
 ),
 (
+  'body-butter',
+  (select id from public.categories where slug = 'natural-skincare'),
+  'زبدة لترطيب وتعطير الجسم', 'Moisturizing & Scented Body Butter',
+  'ترطيب عميق وريحة حلوة بتفضل معاكي طول اليوم', 'Deep moisture and a lovely scent that lasts all day',
+  'زبدة الجسم من Dalaa Beauty قوامها كريمي وناعم، بتتشرب بسرعة وبتسيب بشرتك مرطبة وناعمة زي الحرير. ريحتها رقيقة وبتفضل معاكي لساعات، ومثالية بعد الحمام المغربي والتقشير علشان تقفل الترطيب في البشرة.',
+  'Dalaa Beauty body butter has a rich, creamy texture that absorbs quickly and leaves your skin soft and silky. Its delicate scent lasts for hours — perfect after a Moroccan hammam and exfoliation to lock in moisture.',
+  'افرديها على جسمك بعد الشاور والبشرة لسه رطبة، ودلكي بحركات دائرية لحد ما تتشرب.',
+  'Apply after showering while skin is still slightly damp, massaging in circular motions until absorbed.',
+  null, null, null, null,
+  180, null, 50, true, 2
+),
+(
   'dalaka',
   (select id from public.categories where slug = 'moroccan-hammam'),
-  'دلكة', 'Dalaka',
+  'دلكة بالزيوت المرطبة للبشرة', 'Dalaka with Moisturizing Oils',
   'الدلكة السودانية-المغربية لبشرة ناعمة وريحة تجنن', 'Traditional dalaka scrub for silky skin and a gorgeous scent',
   'الدلكة الأصلية بخلطة أعشاب وروايح عطرية، بتقشر بلطف وبتسيب البشرة ناعمة ومشدودة وريحتها حلوة لساعات. طقس جمال تراثي لكل عروسة ولكل ست بتحب تدلع نفسها.',
   'Authentic dalaka with a blend of herbs and aromatic scents. It gently exfoliates, leaving skin smooth, firm and beautifully scented for hours — a heritage beauty ritual for brides and every woman who loves to pamper herself.',
@@ -140,6 +152,9 @@ insert into public.products (
   200, 175, 35, true, 5
 )
 on conflict (slug) do nothing;
+
+-- The glove is kept but hidden (no product photo yet). Show it from Dashboard → Products.
+update public.products set is_active = false where slug = 'moroccan-exfoliating-glove';
 
 -- =====================================================================
 -- MAKE YOURSELF AN ADMIN

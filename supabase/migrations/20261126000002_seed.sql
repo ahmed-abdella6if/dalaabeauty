@@ -18,7 +18,7 @@ insert into public.store_settings (
   'شحن لكل محافظات مصر • تأكيد الطلب على الواتساب', 'Shipping all over Egypt • Order confirmation on WhatsApp',
   60, false, null,
   '01069113801', true,
-  'أهلاً يا {customer_name} ❤️\nمعاكي فريق Dalaa Beauty.\nبنأكد معاكي تفاصيل الأوردر رقم {order_number}:\n\n{items}\n\nقيمة المنتجات: {subtotal}\nالشحن: {shipping}\nالإجمالي النهائي: {total}\n\nالعنوان: {governorate} - {city} - {address}\n\nمن فضلك أكدي لنا الطلب والعنوان عشان نبدأ في تجهيزه ❤️\nشكراً لثقتك في Dalaa Beauty.',
+  E'أهلاً يا {customer_name} ❤️\nمعاكي فريق Dalaa Beauty.\nبنأكد معاكي تفاصيل الأوردر رقم {order_number}:\n\n{items}\n\nقيمة المنتجات: {subtotal}\nالشحن: {shipping}\nالإجمالي النهائي: {total}\n\nالعنوان: {governorate} - {city} - {address}\n\nمن فضلك أكدي لنا الطلب والعنوان عشان نبدأ في تجهيزه ❤️\nشكراً لثقتك في Dalaa Beauty.',
   'https://www.facebook.com/share/19s5aWzZch/?mibextid=wwXIfr', '', '',
   '01069113801', null, 'مصر', 'Egypt',
   'يومياً من ١١ الصبح لـ ١١ بالليل', 'Daily, 11 AM – 11 PM',

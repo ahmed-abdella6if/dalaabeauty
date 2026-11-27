@@ -44,7 +44,8 @@ export function buildOrderMessage(template, order, items) {
     notes: order.notes || '',
   }
 
-  let text = template || ''
+  // tolerate templates saved with a literal "\n" instead of a real line break
+  let text = (template || '').replace(/\\n/g, '\n')
   for (const [ar, key] of Object.entries(ARABIC_ALIASES)) text = text.split(ar).join(key)
   return text.replace(/\{(\w+)\}/g, (m, k) => (k in values ? values[k] ?? '' : m))
 }

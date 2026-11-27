@@ -1,0 +1,167 @@
+@import "tailwindcss";
+
+/* =====================================================================
+   Dalaa Beauty theme — derived from the logo
+   rose  #D8ABA6  (the calligraphy)
+   cream #F7F3E8  (the background)
+   plum  #7A4450  (the ribbon & tagline)
+   ===================================================================== */
+@theme {
+  --color-cream-50: #fdfbf7;
+  --color-cream-100: #f7f3e8;
+  --color-cream-200: #efe8da;
+  --color-cream-300: #e4d9c5;
+
+  --color-rose-50: #fbf4f2;
+  --color-rose-100: #f6e8e5;
+  --color-rose-200: #eed6d2;
+  --color-rose-300: #e3c0bb;
+  --color-rose-400: #d8aba6;
+  --color-rose-500: #c48f8a;
+  --color-rose-600: #a9726e;
+  --color-rose-700: #8a5856;
+
+  --color-plum-300: #c49aa2;
+  --color-plum-400: #a26b74;
+  --color-plum-500: #8a4e58;
+  --color-plum-600: #7a4450;
+  --color-plum-700: #5e333c;
+  --color-plum-800: #44252c;
+  --color-plum-900: #2e1a1f;
+
+  --color-gold-300: #dcc6a3;
+  --color-gold-400: #c9a97c;
+  --color-gold-500: #b08d5e;
+
+  --font-sans: "Jost", "Tajawal", system-ui, sans-serif;
+  --font-display: "Cormorant Garamond", "El Messiri", Georgia, serif;
+
+  --radius-arch: 999px 999px 1.25rem 1.25rem;
+
+  --animate-fade-up: fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-fade-in: fade-in 0.4s ease-out both;
+  --animate-slide-in-start: slide-in-start 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-float: float 6s ease-in-out infinite;
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes slide-in-start {
+    from { transform: translateX(var(--slide-from, -100%)); }
+    to { transform: translateX(0); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(2deg); }
+  }
+}
+
+/* Arabic gets Arabic-first typefaces */
+html[lang="ar"] {
+  --font-sans: "Tajawal", "Jost", system-ui, sans-serif;
+  --font-display: "El Messiri", "Cormorant Garamond", serif;
+}
+html[dir="rtl"] { --slide-from: 100%; }
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+    text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-cream-100 text-plum-900 font-sans antialiased;
+    overflow-x: hidden;
+    min-height: 100dvh;
+  }
+  h1, h2, h3, .font-display { font-family: var(--font-display); }
+  ::selection { background: var(--color-rose-300); color: var(--color-plum-900); }
+  input, select, textarea, button { font: inherit; }
+  img { max-width: 100%; }
+  :focus-visible { outline: 2px solid var(--color-plum-500); outline-offset: 2px; }
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-6 font-medium transition-all duration-300
+    min-h-12 text-[15px] select-none disabled:cursor-not-allowed disabled:opacity-50 active:scale-[0.98];
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Buttons */
+  .btn-primary {
+    @apply btn bg-plum-600 text-cream-50 shadow-[0_8px_24px_-10px_rgba(122,68,80,0.7)]
+      hover:bg-plum-700 hover:shadow-[0_12px_28px_-10px_rgba(122,68,80,0.8)];
+  }
+  .btn-rose {
+    @apply btn bg-rose-400 text-plum-900 hover:bg-rose-500 hover:text-cream-50;
+  }
+  .btn-outline {
+    @apply btn border border-plum-600/30 text-plum-700 bg-transparent hover:border-plum-600 hover:bg-plum-600 hover:text-cream-50;
+  }
+  .btn-ghost {
+    @apply btn text-plum-700 hover:bg-rose-100;
+  }
+  .btn-sm { @apply min-h-10 px-4 text-sm; }
+  .icon-btn {
+    @apply inline-flex size-11 items-center justify-center rounded-full text-plum-700 transition hover:bg-rose-100 active:scale-95;
+  }
+
+  /* Forms */
+  .label { @apply mb-1.5 block text-sm font-medium text-plum-800; }
+  .input {
+    @apply block w-full rounded-2xl border border-cream-300 bg-cream-50 px-4 text-base text-plum-900 transition
+      placeholder:text-plum-300 min-h-12 focus:border-rose-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-rose-200/60;
+  }
+  textarea.input { @apply py-3; }
+  .input-error { @apply border-red-400 focus:border-red-500 focus:ring-red-100; }
+  .field-error { @apply mt-1.5 text-sm text-red-600; }
+
+  .card {
+    @apply rounded-3xl bg-cream-50 shadow-[0_1px_0_rgba(122,68,80,0.04),0_12px_40px_-24px_rgba(122,68,80,0.35)];
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.25em] text-rose-600;
+  }
+  html[lang="ar"] .eyebrow { @apply tracking-normal text-sm normal-case; }
+
+  .section-title {
+    @apply font-display text-3xl font-semibold leading-tight text-plum-800 sm:text-4xl lg:text-5xl;
+  }
+
+  .arch { border-radius: var(--radius-arch); }
+
+  /* Moroccan zellige pattern */
+  .bg-zellige {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23C48F8A' stroke-opacity='0.22' stroke-width='1'%3E%3Cpath d='M28 4 L34 22 L52 28 L34 34 L28 52 L22 34 L4 28 L22 22 Z'/%3E%3Ccircle cx='28' cy='28' r='5'/%3E%3Cpath d='M0 0 L8 8 M56 0 L48 8 M0 56 L8 48 M56 56 L48 48'/%3E%3C/g%3E%3C/svg%3E");
+  }
+  .bg-zellige-light {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23F7F3E8' stroke-opacity='0.12' stroke-width='1'%3E%3Cpath d='M28 4 L34 22 L52 28 L34 34 L28 52 L22 34 L4 28 L22 22 Z'/%3E%3Ccircle cx='28' cy='28' r='5'/%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  .skeleton {
+    @apply animate-pulse rounded-2xl bg-cream-200;
+  }
+
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+
+  .safe-bottom { padding-bottom: max(1rem, env(safe-area-inset-bottom)); }
+
+  /* Admin */
+  .admin-table th { @apply px-4 py-3 text-start text-xs font-semibold uppercase tracking-wide text-plum-500; }
+  .admin-table td { @apply px-4 py-3 align-middle; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

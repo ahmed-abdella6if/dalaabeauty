@@ -17,6 +17,8 @@ export default function ProductCard({ product, eager = false }) {
   const soldOut = product.stock <= 0
   const img = product.images?.[0]?.url
   const img2 = product.images?.[1]?.url
+  const isPackage = product.kind === 'package'
+  const href = isPackage ? `/package/${product.slug}` : `/product/${product.slug}`
 
   function handleAdd(e) {
     e.preventDefault()
@@ -32,7 +34,7 @@ export default function ProductCard({ product, eager = false }) {
 
   return (
     <article className="group relative flex flex-col">
-      <Link to={`/product/${product.slug}`} className="relative block" aria-label={name}>
+      <Link to={href} className="relative block" aria-label={name}>
         <div className="arch relative overflow-hidden bg-rose-50 ring-1 ring-rose-200/60 transition duration-500 group-hover:ring-rose-300 group-hover:shadow-[0_20px_40px_-24px_rgba(122,68,80,0.55)]">
           <ProductImage
             src={img}
@@ -73,10 +75,16 @@ export default function ProductCard({ product, eager = false }) {
       </Link>
 
       <div className="mt-3 flex flex-1 flex-col gap-1.5 px-0.5">
-        {product.category && (
-          <span className="text-[11px] font-medium uppercase tracking-wider text-rose-600">{loc(product.category, 'name', lang)}</span>
+        {isPackage ? (
+          <span className="text-[11px] font-medium uppercase tracking-wider text-rose-600">
+            ✦ {t('packages.badge')} · {t('packages.pieces', { n: product.components?.reduce((n, c) => n + c.quantity, 0) || 0 })}
+          </span>
+        ) : (
+          product.category && (
+            <span className="text-[11px] font-medium uppercase tracking-wider text-rose-600">{loc(product.category, 'name', lang)}</span>
+          )
         )}
-        <Link to={`/product/${product.slug}`} className="line-clamp-2 font-display text-[17px] font-semibold leading-snug text-plum-800 transition hover:text-plum-600 sm:text-lg">
+        <Link to={href} className="line-clamp-2 font-display text-[17px] font-semibold leading-snug text-plum-800 transition hover:text-plum-600 sm:text-lg">
           {name}
         </Link>
         <div className="mt-auto flex items-end justify-between gap-2 pt-1">

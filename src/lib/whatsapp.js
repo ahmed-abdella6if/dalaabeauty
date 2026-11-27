@@ -20,7 +20,12 @@ export function buildOrderMessage(template, order, items) {
   const itemLines = (items || [])
     .map((it) => {
       const name = l === 'en' ? it.product_name_en || it.product_name_ar : it.product_name_ar || it.product_name_en
-      return `• ${name} × ${it.quantity} = ${formatPrice(it.line_total, l)}`
+      let line = `• ${name} × ${it.quantity} = ${formatPrice(it.line_total, l)}`
+      if (Array.isArray(it.components) && it.components.length) {
+        const parts = it.components.map((c) => `${l === 'en' ? c.name_en || c.name_ar : c.name_ar || c.name_en} ×${c.quantity}`)
+        line += `\n   (${parts.join('، ')})`
+      }
+      return line
     })
     .join('\n')
 

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
-import { ChevronLeft, ChevronRight, ShoppingBag, Banknote, Truck, MessageCircle, Check, PackageX, Plus } from 'lucide-react'
+import { ChevronLeft, ChevronRight, ShoppingBag, Truck, MessageCircle, Check, PackageX, Plus, Leaf } from 'lucide-react'
 import { toast } from 'sonner'
 import { useLang } from '../context/LanguageContext'
 import { useCart } from '../context/CartContext'
@@ -16,7 +16,7 @@ import ProductRail from '../components/home/ProductRail'
 import { EmptyState, ErrorState } from '../components/ui/Feedback'
 import { SectionHeading } from '../components/ui/Ornaments'
 
-function Gallery({ images, name }) {
+export function Gallery({ images, name }) {
   const [index, setIndex] = useState(0)
   const scroller = useRef(null)
   const { isRTL } = useLang()
@@ -91,7 +91,7 @@ function Gallery({ images, name }) {
   )
 }
 
-function InfoBlock({ title, children, defaultOpen = false }) {
+export function InfoBlock({ title, children, defaultOpen = false }) {
   return (
     <details className="group border-b border-rose-200/70 py-1" open={defaultOpen}>
       <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between font-display text-lg font-semibold text-plum-800 [&::-webkit-details-marker]:hidden">
@@ -260,7 +260,7 @@ export default function ProductPage() {
           )}
 
           <ul className="mt-6 grid gap-2.5 rounded-3xl bg-rose-50 p-4 text-sm text-plum-600">
-            <li className="flex items-center gap-3"><Banknote className="size-5 shrink-0 text-rose-500" strokeWidth={1.6} /> {t('checkout.cod')}</li>
+            <li className="flex items-center gap-3"><Leaf className="size-5 shrink-0 text-rose-500" strokeWidth={1.6} /> {t('hero.natural')}</li>
             <li className="flex items-center gap-3"><Truck className="size-5 shrink-0 text-rose-500" strokeWidth={1.6} /> {t('hero.badge3')}</li>
             <li className="flex items-center gap-3"><MessageCircle className="size-5 shrink-0 text-rose-500" strokeWidth={1.6} /> {t('why.3.text')}</li>
           </ul>

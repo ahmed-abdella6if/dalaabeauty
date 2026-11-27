@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
-import { ShoppingBag, ArrowLeft, ArrowRight, Banknote } from 'lucide-react'
+import { ShoppingBag, ArrowLeft, ArrowRight } from 'lucide-react'
+import PaymentNote from '../components/ui/PaymentNote'
 import { useCart } from '../context/CartContext'
 import { useLang } from '../context/LanguageContext'
 import { useSeo } from '../hooks/useSeo'
@@ -42,7 +43,7 @@ export default function Cart() {
         <div className={`card px-4 sm:px-6 ${syncing ? 'opacity-60' : ''}`}>
           <ul className="divide-y divide-rose-200/70">
             {items.map((item) => (
-              <CartLine key={item.id} item={item} />
+              <CartLine key={item.key} item={item} />
             ))}
           </ul>
         </div>
@@ -57,10 +58,7 @@ export default function Cart() {
             <span>{t('cart.shipping')}</span>
             <span>{t('cart.shippingAtCheckout')}</span>
           </div>
-          <div className="flex items-center gap-2 rounded-2xl bg-rose-50 px-3.5 py-3 text-sm text-plum-600">
-            <Banknote className="size-5 shrink-0 text-rose-500" strokeWidth={1.6} />
-            {t('checkout.cod')}
-          </div>
+          <PaymentNote />
           <Link to="/checkout" className="btn-primary w-full">
             {t('cart.checkout')} <Arrow className="size-4" />
           </Link>

@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { Banknote, Truck, MessageCircle } from 'lucide-react'
+import { Gift, Truck, MessageCircle } from 'lucide-react'
 import { useLang } from '../../context/LanguageContext'
 import { useStore } from '../../context/StoreContext'
 import { loc } from '../../lib/format'
@@ -19,7 +19,7 @@ export default function Footer() {
         <div className="border-b border-cream-50/10">
           <div className="container-page grid grid-cols-1 gap-4 py-6 text-sm sm:grid-cols-3">
             {[
-              [Banknote, t('checkout.cod')],
+              [Gift, t('why.1.title')],
               [Truck, t('hero.badge3')],
               [MessageCircle, t('why.3.title')],
             ].map(([Icon, label]) => (
@@ -85,7 +85,7 @@ export default function Footer() {
             <h3 className="mb-4 font-display text-lg font-semibold text-rose-200">{t('footer.follow')}</h3>
             <SocialLinks variant="dark" />
             <p className="mt-5 inline-flex items-center gap-2 rounded-full bg-cream-50/10 px-3.5 py-2 text-xs text-cream-100/85">
-              <Banknote className="size-4 text-rose-300" /> {t('footer.payment')}
+              <MessageCircle className="size-4 text-rose-300" /> {t('footer.payment')}
             </p>
           </div>
         </div>

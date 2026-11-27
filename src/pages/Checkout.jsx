@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { Banknote, MessageCircle, ShieldCheck, User, MapPin, ShoppingBag, Lock } from 'lucide-react'
+import { MessageCircle, ShieldCheck, User, MapPin, ShoppingBag, Wallet } from 'lucide-react'
+import { usePaymentNote } from '../components/ui/PaymentNote'
 import { toast } from 'sonner'
 import { useCart } from '../context/CartContext'
 import { useLang } from '../context/LanguageContext'
@@ -76,6 +77,7 @@ export default function Checkout() {
   const navigate = useNavigate()
   useSeo({ title: t('checkout.title'), noindex: true })
   const syncing = useCartSync()
+  const paymentNote = usePaymentNote()
 
   const [values, setValues] = useState(loadSaved)
   const [errors, setErrors] = useState({})
@@ -197,7 +199,7 @@ export default function Checkout() {
     <div className="container-page pb-16 pt-8 sm:pt-12">
       <h1 className="font-display text-4xl font-semibold text-plum-800">{t('checkout.title')}</h1>
       <p className="mt-2 flex items-center gap-2 text-sm text-plum-400">
-        <Lock className="size-4" /> {t('checkout.cod')}
+        <MessageCircle className="size-4" /> {t('product.codNote')}
       </p>
 
       <form onSubmit={onSubmit} noValidate className="mt-8 grid gap-6 lg:grid-cols-[1fr_400px] lg:items-start lg:gap-8">
@@ -269,18 +271,13 @@ export default function Checkout() {
 
           {/* payment */}
           <div className="card p-5 sm:p-7">
-            <h2 className="mb-4 font-display text-xl font-semibold text-plum-800">{t('checkout.paymentMethod')}</h2>
-            <div className="flex items-start gap-3.5 rounded-2xl border-2 border-plum-500 bg-rose-50 p-4">
-              <span className="mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-full border-2 border-plum-600">
-                <span className="size-2.5 rounded-full bg-plum-600" />
+            <h2 className="mb-4 flex items-center gap-2.5 font-display text-xl font-semibold text-plum-800">
+              <span className="inline-flex size-9 items-center justify-center rounded-full bg-rose-100 text-plum-600">
+                <Wallet className="size-[18px]" />
               </span>
-              <div>
-                <p className="flex items-center gap-2 font-semibold text-plum-800">
-                  <Banknote className="size-5 text-rose-500" /> {t('checkout.cod')}
-                </p>
-                <p className="mt-1 text-sm text-plum-500">{t('checkout.codSub')}</p>
-              </div>
-            </div>
+              {t('checkout.paymentTitle')}
+            </h2>
+            <p className="rounded-2xl bg-rose-50 p-4 text-[15px] leading-relaxed text-plum-700">{paymentNote}</p>
           </div>
         </div>
 
@@ -289,7 +286,7 @@ export default function Checkout() {
           <h2 className="font-display text-xl font-semibold text-plum-800">{t('checkout.summary')}</h2>
           <ul className={`flex max-h-72 flex-col gap-3 overflow-y-auto ${syncing ? 'opacity-60' : ''}`}>
             {items.map((i) => (
-              <li key={i.id} className="flex items-center gap-3">
+              <li key={i.key} className="flex items-center gap-3">
                 <div className="relative shrink-0">
                   <ProductImage src={i.image} alt="" className="size-16 rounded-2xl" />
                   <span className="absolute -end-1.5 -top-1.5 flex size-6 items-center justify-center rounded-full bg-plum-600 text-xs font-semibold text-cream-50">
@@ -339,7 +336,7 @@ export default function Checkout() {
             )}
           </button>
           <p className="flex items-center justify-center gap-1.5 text-xs text-plum-400">
-            <ShieldCheck className="size-4" /> {t('checkout.codSub')}
+            <ShieldCheck className="size-4" /> {t('checkout.noOnlinePayment')}
           </p>
         </aside>
       </form>

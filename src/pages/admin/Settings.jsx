@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { Save, Store, Truck, MessageCircle, FileText, Share2, Phone, Languages, ImagePlus, ExternalLink, RotateCcw } from 'lucide-react'
+import { Save, Store, Truck, MessageCircle, Wallet, FileText, Share2, Phone, Languages, ImagePlus, ExternalLink, RotateCcw } from 'lucide-react'
 import { toast } from 'sonner'
 import { useLang } from '../../context/LanguageContext'
 import { useStore } from '../../context/StoreContext'
@@ -16,6 +16,7 @@ const TABS = [
   ['general', Store],
   ['shipping', Truck],
   ['whatsapp', MessageCircle],
+  ['payment', Wallet],
   ['template', FileText],
   ['social', Share2],
   ['contact', Phone],
@@ -157,6 +158,8 @@ export default function Settings() {
         whatsapp_number: normalizeEgyptPhone(s.whatsapp_number) || String(s.whatsapp_number).trim(),
         whatsapp_float_enabled: !!s.whatsapp_float_enabled,
         whatsapp_template: s.whatsapp_template || DEFAULT_TEMPLATE,
+        payment_note_ar: s.payment_note_ar?.trim() || null,
+        payment_note_en: s.payment_note_en?.trim() || null,
         facebook_url: s.facebook_url?.trim() || '',
         instagram_url: s.instagram_url?.trim() || '',
         tiktok_url: s.tiktok_url?.trim() || '',
@@ -327,6 +330,20 @@ export default function Settings() {
               </div>
             </FormField>
             <Toggle id="float" label={t('admin.settings.whatsapp.float')} checked={s.whatsapp_float_enabled} onChange={(v) => set('whatsapp_float_enabled', v)} />
+          </div>
+        </Card>
+      )}
+
+      {tab === 'payment' && (
+        <Card title={t('admin.settings.tabs.payment')}>
+          <p className="-mt-2 mb-4 text-sm text-plum-400">{t('admin.settings.payment.hint')}</p>
+          <div className="grid gap-4">
+            <FormField label={t('admin.settings.payment.noteAr')}>
+              <textarea className="input" rows={3} dir="rtl" maxLength={500} {...bind('payment_note_ar')} />
+            </FormField>
+            <FormField label={t('admin.settings.payment.noteEn')}>
+              <textarea className="input" rows={3} dir="ltr" maxLength={500} {...bind('payment_note_en')} />
+            </FormField>
           </div>
         </Card>
       )}

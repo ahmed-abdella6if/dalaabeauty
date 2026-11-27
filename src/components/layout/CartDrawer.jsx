@@ -32,27 +32,31 @@ export function CartLine({ item, compact = false }) {
   const { lang, t } = useLang()
   const { setQuantity, remove } = useCart()
   const name = loc(item, 'name', lang)
+  const href = item.kind === 'package' ? `/package/${item.slug}` : `/product/${item.slug}`
   return (
     <li className="flex gap-3.5 py-4">
-      <Link to={`/product/${item.slug}`} className="shrink-0">
+      <Link to={href} className="shrink-0">
         <ProductImage src={item.image} alt={name} className={`${compact ? 'h-24 w-20' : 'h-28 w-24'} rounded-2xl`} />
       </Link>
       <div className="flex min-w-0 flex-1 flex-col">
         <div className="flex items-start justify-between gap-2">
-          <Link to={`/product/${item.slug}`} className="line-clamp-2 font-display text-[17px] font-semibold leading-snug text-plum-800">
+          <Link to={href} className="line-clamp-2 font-display text-[17px] font-semibold leading-snug text-plum-800">
             {name}
           </Link>
           <button
-            onClick={() => remove(item.id)}
+            onClick={() => remove(item.key)}
             className="-me-2 -mt-1 inline-flex size-9 shrink-0 items-center justify-center rounded-full text-plum-300 transition hover:bg-rose-100 hover:text-plum-600"
             aria-label={t('cart.remove')}
           >
             <Trash2 className="size-4" />
           </button>
         </div>
-        <span className="mt-0.5 text-sm text-plum-400">{formatPrice(effectivePrice(item), lang)}</span>
+        <span className="mt-0.5 flex items-center gap-2 text-sm text-plum-400">
+          {item.kind === 'package' && <span className="rounded-full bg-rose-100 px-2 py-0.5 text-[11px] font-medium text-plum-600">{t('packages.badge')}</span>}
+          {formatPrice(effectivePrice(item), lang)}
+        </span>
         <div className="mt-auto flex items-center justify-between gap-2 pt-2">
-          <QuantitySelector size="sm" value={item.quantity} max={Math.max(1, item.stock ?? 99)} onChange={(q) => setQuantity(item.id, q)} />
+          <QuantitySelector size="sm" value={item.quantity} max={Math.max(1, item.stock ?? 99)} onChange={(q) => setQuantity(item.key, q)} />
           <span className="font-semibold text-plum-700">{formatPrice(effectivePrice(item) * item.quantity, lang)}</span>
         </div>
       </div>
@@ -131,7 +135,7 @@ export default function CartDrawer() {
               </div>
               <ul className="divide-y divide-rose-200/70">
                 {items.map((item) => (
-                  <CartLine key={item.id} item={item} compact />
+                  <CartLine key={item.key} item={item} compact />
                 ))}
               </ul>
             </div>

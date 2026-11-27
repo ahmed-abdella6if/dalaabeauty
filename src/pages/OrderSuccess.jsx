@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
-import { Check, MessageCircle, PackageCheck, Banknote, Inbox } from 'lucide-react'
+import { Check, MessageCircle, PackageCheck, Home, Inbox } from 'lucide-react'
 import { useLang } from '../context/LanguageContext'
 import { useStore } from '../context/StoreContext'
 import { useSeo } from '../hooks/useSeo'
@@ -39,7 +39,7 @@ export default function OrderSuccess() {
 
   const wa = settings?.whatsapp_number || '01069113801'
   const steps = t('success.steps')
-  const stepIcons = [Check, MessageCircle, PackageCheck, Banknote]
+  const stepIcons = [Check, MessageCircle, PackageCheck, Home]
   const waMsg =
     lang === 'ar'
       ? `أهلاً Dalaa Beauty ❤️ عملت أوردر رقم ${order.order_number} باسم ${order.customer_name}`
@@ -92,8 +92,8 @@ export default function OrderSuccess() {
         {/* summary */}
         <div className="card mt-10 p-5 sm:p-7">
           <ul className="divide-y divide-rose-100">
-            {order.items?.map((it) => (
-              <li key={it.product_id} className="flex items-center justify-between gap-3 py-3 text-[15px]">
+            {order.items?.map((it, idx) => (
+              <li key={idx} className="flex items-center justify-between gap-3 py-3 text-[15px]">
                 <span className="text-plum-700">
                   {lang === 'en' ? it.name_en : it.name_ar} <span className="text-plum-400">× {it.quantity}</span>
                 </span>

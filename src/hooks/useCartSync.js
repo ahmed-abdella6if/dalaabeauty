@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { toast } from 'sonner'
 import { useCart } from '../context/CartContext'
 import { useLang } from '../context/LanguageContext'
-import { fetchProductsByIds } from '../lib/api'
+import { fetchPackagesByIds, fetchProductsByIds } from '../lib/api'
 
 /** Refreshes cart items with live prices/stock from the database once per page visit. */
 export function useCartSync() {
@@ -18,7 +18,9 @@ export function useCartSync() {
       setSyncing(false)
       return
     }
-    fetchProductsByIds(items.map((i) => i.id))
+    const ids = (kind) => items.filter((i) => i.kind === kind).map((i) => i.id)
+    Promise.all([fetchProductsByIds(ids('product')), fetchPackagesByIds(ids('package'))])
+      .then(([products, packages]) => [...products.map((p) => ({ ...p, kind: 'product' })), ...packages])
       .then((live) => {
         if (sync(live)) toast.info(t('cart.adjusted'))
       })

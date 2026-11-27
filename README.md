@@ -12,9 +12,8 @@ Cash on delivery only — there is **no online payment** anywhere in the code.
 2. Open **SQL Editor** (always a **new, empty query with nothing highlighted** — the editor runs only the highlighted text if there is a selection) and run, in order:
    1. `supabase/migrations/20261126000001_schema.sql` — tables, indexes, RLS, functions, storage bucket.
    2. `supabase/migrations/20261126000002_seed.sql` — store settings, 27 governorates with shipping fees, 3 categories, the 5 initial products.
+   3. `supabase/migrations/20261127000003_packages_payment.sql` — packages (bundles) and the payment-method / payment-note fields.
 
-   > If you ran an older copy of the schema file (before table permissions were added), run
-   > `supabase/setup_part2_permissions_and_data.sql` instead of step 2. It adds the permissions and the starting data, and is safe to re-run.
 3. **Create your admin account**
    - Authentication → Users → **Add user** → enter your email + a strong password → tick **Auto Confirm User**.
    - SQL Editor → run (with your email):

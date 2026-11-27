@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { ArrowLeft, ArrowRight, Leaf, Banknote, Truck } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Leaf, MessageCircle, Truck } from 'lucide-react'
 import { useLang } from '../../context/LanguageContext'
 import { useStore } from '../../context/StoreContext'
 import { Bow, Spark } from '../ui/Ornaments'
@@ -45,7 +45,7 @@ export default function Hero() {
           <ul className="mt-8 grid w-full max-w-md grid-cols-3 gap-2 animate-fade-up [animation-delay:320ms]">
             {[
               [Leaf, t('hero.badge1')],
-              [Banknote, t('hero.badge2')],
+              [MessageCircle, t('hero.badge2')],
               [Truck, t('hero.badge3')],
             ].map(([Icon, label]) => (
               <li key={label} className="flex flex-col items-center gap-1.5 rounded-2xl bg-cream-50/70 px-2 py-3 text-center ring-1 ring-rose-200/60 lg:items-start lg:px-3 lg:text-start">

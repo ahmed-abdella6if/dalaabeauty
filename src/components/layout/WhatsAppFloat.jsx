@@ -9,7 +9,7 @@ export default function WhatsAppFloat() {
   const { t } = useLang()
   const { pathname } = useLocation()
   // lift above the sticky add-to-cart bar on product pages (mobile)
-  const lifted = pathname.startsWith('/product/')
+  const lifted = pathname.startsWith('/product/') || pathname.startsWith('/package/')
   const number = settings?.whatsapp_number || '01069113801'
   if (settings && settings.whatsapp_float_enabled === false) return null
   // keep the checkout form clear

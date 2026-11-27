@@ -13,6 +13,7 @@ import { Spark } from '../ui/Ornaments'
 export const NAV = [
   { to: '/', key: 'home', end: true },
   { to: '/shop', key: 'shop' },
+  { to: '/packages', key: 'packages' },
   { to: '/#categories', key: 'categories' },
   { to: '/#why', key: 'about' },
   { to: '/#contact', key: 'contact' },

@@ -1,4 +1,5 @@
 import { supabase } from './supabase'
+import { effectivePrice } from './format'
 
 export const PRODUCT_SELECT =
   '*, category:categories(id, slug, name_ar, name_en), images:product_images(id, url, storage_path, sort_order)'
@@ -11,6 +12,43 @@ function sortImages(p) {
 function must({ data, error }) {
   if (error) throw error
   return data
+}
+
+export const PACKAGE_SELECT =
+  '*, items:package_items(quantity, product:products(id, slug, name_ar, name_en, price, discount_price, stock, is_active, sort_order, images:product_images(id, url, sort_order)))'
+
+/**
+ * Turns a package row into the same shape as a product so cards, prices and the
+ * cart can treat both alike. Display only — the server recomputes everything.
+ *  - price / discount_price: "was" value (compare price or sum of items) and the package price
+ *  - stock: how many full packages can be made from current product stock
+ */
+export function toPackageView(pkg) {
+  if (!pkg) return null
+  const components = (pkg.items || [])
+    .filter((i) => i.product)
+    .map((i) => ({ ...i, product: sortImages({ ...i.product }) }))
+    .sort((a, b) => (a.product.sort_order ?? 0) - (b.product.sort_order ?? 0))
+  const allActive = components.length > 0 && components.every((i) => i.product.is_active)
+  const stock = allActive ? Math.max(0, Math.min(...components.map((i) => Math.floor(i.product.stock / i.quantity)))) : 0
+  const itemsValue = components.reduce((sum, i) => sum + effectivePrice(i.product) * i.quantity, 0)
+  const packagePrice = Number(pkg.price)
+  const compare = pkg.compare_at_price != null ? Number(pkg.compare_at_price) : itemsValue
+  const images = [
+    ...(pkg.image_url ? [{ id: 'package', url: pkg.image_url }] : []),
+    ...components.map((i) => i.product.images?.[0]).filter(Boolean),
+  ]
+  return {
+    ...pkg,
+    kind: 'package',
+    components,
+    items_value: itemsValue,
+    package_price: packagePrice,
+    price: compare > packagePrice ? compare : packagePrice,
+    discount_price: compare > packagePrice ? packagePrice : null,
+    stock,
+    images,
+  }
 }
 
 // ---------------------------------------------------------------- public
@@ -51,11 +89,29 @@ export async function fetchProductsByIds(ids) {
   return must(await supabase.from('products').select(PRODUCT_SELECT).in('id', ids)).map(sortImages)
 }
 
+export async function fetchPackages({ featured, limit } = {}) {
+  let q = supabase.from('packages').select(PACKAGE_SELECT).eq('is_active', true).order('sort_order').order('created_at', { ascending: false })
+  if (featured) q = q.eq('is_featured', true)
+  if (limit) q = q.limit(limit)
+  return must(await q).map(toPackageView)
+}
+
+export async function fetchPackageBySlug(slug) {
+  return toPackageView(must(await supabase.from('packages').select(PACKAGE_SELECT).eq('slug', slug).eq('is_active', true).maybeSingle()))
+}
+
+export async function fetchPackagesByIds(ids) {
+  if (!ids.length) return []
+  return must(await supabase.from('packages').select(PACKAGE_SELECT).in('id', ids)).map(toPackageView)
+}
+
 /** Creates the order through the secure database function (prices & shipping computed server-side). */
 export async function placeOrder(customer, items, language) {
   const { data, error } = await supabase.rpc('place_order', {
     p_customer: customer,
-    p_items: items.map((i) => ({ product_id: i.id, quantity: i.quantity })),
+    p_items: items.map((i) =>
+      i.kind === 'package' ? { package_id: i.id, quantity: i.quantity } : { product_id: i.id, quantity: i.quantity },
+    ),
     p_language: language,
   })
   if (error) throw error
@@ -82,6 +138,14 @@ export async function fetchAdminProducts() {
 export async function fetchAdminProduct(id) {
   const data = must(await supabase.from('products').select(PRODUCT_SELECT).eq('id', id).maybeSingle())
   return data ? sortImages(data) : null
+}
+
+export async function fetchAdminPackages() {
+  return must(await supabase.from('packages').select(PACKAGE_SELECT).order('sort_order').order('created_at', { ascending: false })).map(toPackageView)
+}
+
+export async function fetchAdminPackage(id) {
+  return must(await supabase.from('packages').select(PACKAGE_SELECT).eq('id', id).maybeSingle())
 }
 
 export async function fetchOrders({ status, phone, from, to, page = 0, pageSize = 20 } = {}) {

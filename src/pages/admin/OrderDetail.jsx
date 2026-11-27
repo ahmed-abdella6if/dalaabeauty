@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { ArrowLeft, ArrowRight, Phone, Copy, Check, MapPin, StickyNote, Languages, CalendarClock, Banknote } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Phone, Copy, Check, MapPin, StickyNote, Languages, CalendarClock, Wallet, Gift } from 'lucide-react'
 import { toast } from 'sonner'
 import { useLang } from '../../context/LanguageContext'
 import { useStore } from '../../context/StoreContext'
@@ -69,6 +69,18 @@ export default function OrderDetail() {
       toast.success(t('admin.order.statusUpdated'), { description: t(`admin.status.${status}`) })
     } catch (e) {
       console.error(e)
+      toast.error(t('admin.saveError'))
+    } finally {
+      setSaving(false)
+    }
+  }
+
+  async function changePayment(payment_method) {
+    setSaving(true)
+    try {
+      setOrder(await updateOrder(order.id, { payment_method }))
+      toast.success(t('admin.order.paymentUpdated'))
+    } catch {
       toast.error(t('admin.saveError'))
     } finally {
       setSaving(false)
@@ -147,10 +159,22 @@ export default function OrderDetail() {
               {order.items.map((it) => (
                 <li key={it.id} className="flex items-center justify-between gap-3 py-3">
                   <div className="min-w-0">
-                    <p className="font-medium text-plum-800">{lang === 'en' ? it.product_name_en : it.product_name_ar}</p>
+                    <p className="flex items-center gap-1.5 font-medium text-plum-800">
+                      {it.package_id || it.components ? <Gift className="size-4 shrink-0 text-rose-500" /> : null}
+                      {lang === 'en' ? it.product_name_en : it.product_name_ar}
+                    </p>
                     <p className="text-sm text-plum-400">
                       {formatPrice(it.unit_price, lang)} × {it.quantity}
                     </p>
+                    {Array.isArray(it.components) && (
+                      <ul className="mt-1.5 space-y-0.5 border-s-2 border-rose-200 ps-2.5 text-xs text-plum-500" aria-label={t('admin.order.packageContents')}>
+                        {it.components.map((c) => (
+                          <li key={c.product_id}>
+                            {lang === 'en' ? c.name_en : c.name_ar} × {c.quantity * it.quantity}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
                   </div>
                   <span className="shrink-0 font-semibold text-plum-700">{formatPrice(it.line_total, lang)}</span>
                 </li>
@@ -169,10 +193,7 @@ export default function OrderDetail() {
                 <dt className="font-semibold text-plum-800">{t('admin.order.total')}</dt>
                 <dd className="font-display text-2xl font-bold text-plum-700">{formatPrice(order.total, lang)}</dd>
               </div>
-              <div className="flex items-center justify-between pt-1 text-sm text-plum-500">
-                <dt>{t('admin.order.payment')}</dt>
-                <dd className="inline-flex items-center gap-1.5"><Banknote className="size-4" /> {t('admin.order.cod')}</dd>
-              </div>
+
             </dl>
           </Card>
 
@@ -239,6 +260,20 @@ export default function OrderDetail() {
                 )
               })}
             </ul>
+          </Card>
+
+          <Card title={t('admin.order.payment')}>
+            <label className="flex items-center gap-3">
+              <Wallet className="size-5 shrink-0 text-rose-500" />
+              <span className="sr-only">{t('admin.order.payment')}</span>
+              <select className="input" value={order.payment_method || 'to_confirm'} disabled={saving} onChange={(e) => changePayment(e.target.value)}>
+                {['to_confirm', 'cod', 'deposit', 'paid'].map((m) => (
+                  <option key={m} value={m}>
+                    {t(`admin.order.paymentMethods.${m}`)}
+                  </option>
+                ))}
+              </select>
+            </label>
           </Card>
 
           <Card title={t('admin.order.adminNotes')}>

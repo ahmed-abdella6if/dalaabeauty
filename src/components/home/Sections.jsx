@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { ArrowLeft, ArrowRight, Leaf, Banknote, Truck, MessageCircle, Quote, Star, Phone, Mail, Clock, MapPin } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Leaf, Gift, Truck, MessageCircle, Quote, Star, Phone, Mail, Clock, MapPin } from 'lucide-react'
 import { useLang } from '../../context/LanguageContext'
 import { useStore } from '../../context/StoreContext'
 import { loc } from '../../lib/format'
@@ -71,7 +71,7 @@ export function CategoriesSection({ products }) {
 export function WhySection() {
   const { t } = useLang()
   const items = t('why')
-  const icons = [Leaf, Banknote, Truck, MessageCircle]
+  const icons = [Leaf, Gift, Truck, MessageCircle]
   return (
     <section id="why" className="scroll-mt-24 bg-cream-50 py-16 sm:py-20">
       <div className="container-page">

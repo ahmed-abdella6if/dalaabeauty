@@ -13,6 +13,7 @@ Cash on delivery only — there is **no online payment** anywhere in the code.
    1. `supabase/migrations/20261126000001_schema.sql` — tables, indexes, RLS, functions, storage bucket.
    2. `supabase/migrations/20261126000002_seed.sql` — store settings, 27 governorates with shipping fees, 3 categories, the 5 initial products.
    3. `supabase/migrations/20261127000003_packages_payment.sql` — packages (bundles) and the payment-method / payment-note fields.
+   4. `supabase/migrations/20261129000004_confirmation_wording.sql` — confirmation by WhatsApp or phone call in the default texts.
 
 3. **Create your admin account**
    - Authentication → Users → **Add user** → enter your email + a strong password → tick **Auto Confirm User**.

@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { MessageCircle, ShieldCheck, User, MapPin, ShoppingBag, Wallet } from 'lucide-react'
+import { MessageCircle, PhoneCall, ShieldCheck, User, MapPin, ShoppingBag, Wallet } from 'lucide-react'
 import { usePaymentNote } from '../components/ui/PaymentNote'
 import { toast } from 'sonner'
 import { useCart } from '../context/CartContext'
@@ -319,8 +319,8 @@ export default function Checkout() {
             </div>
           </dl>
 
-          <div className="flex gap-3 rounded-2xl bg-[#25D366]/10 p-3.5 text-sm leading-relaxed text-plum-700">
-            <MessageCircle className="mt-0.5 size-5 shrink-0 text-[#1a9e4b]" />
+          <div className="flex gap-3 rounded-2xl bg-rose-50 p-3.5 text-sm leading-relaxed text-plum-700 ring-1 ring-rose-200/70">
+            <PhoneCall className="mt-0.5 size-5 shrink-0 text-rose-500" strokeWidth={1.7} />
             <p>{t('checkout.whatsappNote')}</p>
           </div>
 

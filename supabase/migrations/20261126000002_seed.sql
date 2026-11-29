@@ -15,7 +15,7 @@ insert into public.store_settings (
 ) values (
   1, 'Dalaa Beauty', 'Dalaa Beauty',
   'من حقك الدلع', 'You deserve to be pampered',
-  'شحن لكل محافظات مصر • تأكيد الطلب على الواتساب', 'Shipping all over Egypt • Order confirmation on WhatsApp',
+  'شحن لكل محافظات مصر • تأكيد الطلب بالواتساب أو مكالمة', 'Shipping all over Egypt • Orders confirmed by WhatsApp or phone call',
   60, false, null,
   '01069113801', true,
   E'أهلاً يا {customer_name} ❤️\nمعاكي فريق Dalaa Beauty.\nبنأكد معاكي تفاصيل الأوردر رقم {order_number}:\n\n{items}\n\nقيمة المنتجات: {subtotal}\nالشحن: {shipping}\nالإجمالي النهائي: {total}\n\nالعنوان: {governorate} - {city} - {address}\n\nمن فضلك أكدي لنا الطلب والعنوان عشان نبدأ في تجهيزه ❤️\nشكراً لثقتك في Dalaa Beauty.',

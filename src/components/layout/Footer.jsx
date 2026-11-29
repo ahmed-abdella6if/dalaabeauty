@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { Gift, Truck, MessageCircle } from 'lucide-react'
+import { Gift, Truck, PhoneCall } from 'lucide-react'
 import { useLang } from '../../context/LanguageContext'
 import { useStore } from '../../context/StoreContext'
 import { loc } from '../../lib/format'
@@ -21,7 +21,7 @@ export default function Footer() {
             {[
               [Gift, t('why.1.title')],
               [Truck, t('hero.badge3')],
-              [MessageCircle, t('why.3.title')],
+              [PhoneCall, t('why.3.title')],
             ].map(([Icon, label]) => (
               <div key={label} className="flex items-center gap-3 sm:justify-center">
                 <span className="inline-flex size-10 items-center justify-center rounded-full bg-cream-50/10 text-rose-300">
@@ -85,7 +85,7 @@ export default function Footer() {
             <h3 className="mb-4 font-display text-lg font-semibold text-rose-200">{t('footer.follow')}</h3>
             <SocialLinks variant="dark" />
             <p className="mt-5 inline-flex items-center gap-2 rounded-full bg-cream-50/10 px-3.5 py-2 text-xs text-cream-100/85">
-              <MessageCircle className="size-4 text-rose-300" /> {t('footer.payment')}
+              <PhoneCall className="size-4 text-rose-300" /> {t('footer.payment')}
             </p>
           </div>
         </div>

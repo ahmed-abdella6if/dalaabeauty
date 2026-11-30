@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, Navigate, Outlet, useLocation } from 'react-router-dom'
-import { LayoutDashboard, ShoppingCart, Package, Gift, FolderTree, Settings, LogOut, ExternalLink, Menu, X } from 'lucide-react'
+import { LayoutDashboard, ShoppingCart, Package, Gift, Images, FolderTree, Settings, LogOut, ExternalLink, Menu, X } from 'lucide-react'
 import { toast } from 'sonner'
 import { useAuth } from '../../context/AuthContext'
 import { useLang } from '../../context/LanguageContext'
@@ -14,7 +14,8 @@ const NAV = [
   { to: '/admin/orders', key: 'orders', Icon: ShoppingCart },
   { to: '/admin/products', key: 'products', Icon: Package },
   { to: '/admin/packages', key: 'packages', Icon: Gift },
-  { to: '/admin/categories', key: 'categories', Icon: FolderTree },
+  { to: '/admin/results', key: 'results', Icon: Images, drawerOnly: true },
+  { to: '/admin/categories', key: 'categories', Icon: FolderTree, drawerOnly: true },
   { to: '/admin/settings', key: 'settings', Icon: Settings },
 ]
 
@@ -155,8 +156,8 @@ function AdminShell({ open, setOpen, signOut, email }) {
 
       {/* mobile bottom nav */}
       <nav className="safe-bottom fixed inset-x-0 bottom-0 z-30 border-t border-rose-200/60 bg-cream-50/95 pt-1.5 backdrop-blur lg:hidden">
-        <ul className="grid grid-cols-6">
-          {NAV.map(({ to, key, Icon, end }) => (
+        <ul className="grid grid-cols-5">
+          {NAV.filter((n) => !n.drawerOnly).map(({ to, key, Icon, end }) => (
             <li key={key}>
               <NavLink
                 to={to}

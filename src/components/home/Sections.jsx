@@ -102,9 +102,9 @@ export function WhySection() {
 
 /* ------------------------------------------------------------ Hammam promo */
 export function HammamPromo() {
-  const { t } = useLang()
+  const { lang, t } = useLang()
   const Arrow = useArrow()
-  const steps = t('promo.steps')
+  const steps = t('ritual.steps').map((s) => s.title)
   return (
     <section id="hammam" className="scroll-mt-24 py-16 sm:py-20">
       <div className="container-page">
@@ -119,15 +119,20 @@ export function HammamPromo() {
               </span>
               <h2 className="mt-3 font-display text-3xl font-semibold leading-tight sm:text-4xl lg:text-5xl">{t('promo.title')}</h2>
               <p className="mt-4 max-w-lg leading-relaxed text-cream-100/80">{t('promo.text')}</p>
-              <Link to="/shop?category=moroccan-hammam" className="btn-rose mt-7">
-                {t('promo.cta')} <Arrow className="size-4" />
-              </Link>
+              <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+                <Link to="/hammam-ritual" className="btn-rose">
+                  {t('ritual.cta')} <Arrow className="size-4" />
+                </Link>
+                <Link to="/packages" className="btn border border-cream-50/30 text-cream-50 hover:bg-cream-50/10">
+                  {t('promo.cta')}
+                </Link>
+              </div>
             </div>
             <ol className="relative space-y-3">
               {steps.map((s, i) => (
-                <li key={s} className="flex items-center gap-4 rounded-2xl bg-cream-50/8 p-3.5 ring-1 ring-cream-50/10 backdrop-blur-sm transition hover:bg-cream-50/12">
+                <li key={s} className="flex items-center gap-4 rounded-2xl bg-cream-50/8 p-3 ring-1 ring-cream-50/10 backdrop-blur-sm transition hover:bg-cream-50/12">
                   <span className="arch inline-flex h-11 w-9 shrink-0 items-end justify-center bg-rose-400 pb-1.5 font-display text-lg font-semibold text-plum-900">
-                    {i + 1}
+                    {(i + 1).toLocaleString(lang === 'ar' ? 'ar-EG' : 'en-US')}
                   </span>
                   <span className="text-[15px] text-cream-50/95">{s}</span>
                 </li>

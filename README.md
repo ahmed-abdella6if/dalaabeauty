@@ -14,6 +14,7 @@ Cash on delivery only — there is **no online payment** anywhere in the code.
    2. `supabase/migrations/20261126000002_seed.sql` — store settings, 27 governorates with shipping fees, 3 categories, the 5 initial products.
    3. `supabase/migrations/20261127000003_packages_payment.sql` — packages (bundles) and the payment-method / payment-note fields.
    4. `supabase/migrations/20261129000004_confirmation_wording.sql` — confirmation by WhatsApp or phone call in the default texts.
+   5. `supabase/migrations/20261130000005_content_results_returns.sql` — final product texts & prices, the “باكدج دلع” package, the returns policy and the customer-results gallery.
 
 3. **Create your admin account**
    - Authentication → Users → **Add user** → enter your email + a strong password → tick **Auto Confirm User**.

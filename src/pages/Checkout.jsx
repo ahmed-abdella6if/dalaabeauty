@@ -338,6 +338,9 @@ export default function Checkout() {
           <p className="flex items-center justify-center gap-1.5 text-xs text-plum-400">
             <ShieldCheck className="size-4" /> {t('checkout.noOnlinePayment')}
           </p>
+          <Link to="/returns" target="_blank" className="text-center text-xs text-plum-500 underline underline-offset-4 hover:text-plum-800">
+            {t('returns.link')}
+          </Link>
         </aside>
       </form>
     </div>

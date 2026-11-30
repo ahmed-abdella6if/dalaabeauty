@@ -75,6 +75,12 @@ export default function Footer() {
                 <Link to="/#contact" className="transition hover:text-rose-200">{t('nav.contact')}</Link>
               </li>
               <li>
+                <Link to="/hammam-ritual" className="transition hover:text-rose-200">{t('nav.ritual')}</Link>
+              </li>
+              <li>
+                <Link to="/returns" className="transition hover:text-rose-200">{t('returns.link')}</Link>
+              </li>
+              <li>
                 <Link to="/cart" className="transition hover:text-rose-200">{t('cart.title')}</Link>
               </li>
               {settings?.working_hours_ar && <li className="pt-1 text-cream-100/60">{loc(settings, 'working_hours', lang)}</li>}

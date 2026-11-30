@@ -87,7 +87,7 @@ export default function PackagePage() {
       </nav>
 
       <div className="container-page grid gap-8 lg:grid-cols-2 lg:gap-14">
-        <div className="relative">
+        <div className="relative min-w-0">
           <Gallery images={pkg.images} name={name} />
           {pct > 0 && (
             <span className="absolute start-4 top-4 rounded-full bg-plum-600 px-3 py-1.5 text-xs font-semibold text-cream-50">
@@ -96,7 +96,7 @@ export default function PackagePage() {
           )}
         </div>
 
-        <div className="flex flex-col">
+        <div className="flex min-w-0 flex-col">
           <span className="eyebrow w-fit">
             <Gift className="size-3.5" /> {t('packages.badge')}
           </span>
@@ -135,7 +135,7 @@ export default function PackagePage() {
                 <li key={product.id}>
                   <Link to={`/product/${product.slug}`} className="flex items-center gap-3 py-2.5 transition hover:opacity-80">
                     <ProductImage src={product.images?.[0]?.url} alt="" className="size-14 shrink-0 rounded-2xl" />
-                    <span className="flex-1 text-[15px] font-medium text-plum-700">{loc(product, 'name', lang)}</span>
+                    <span className="min-w-0 flex-1 text-[15px] font-medium text-plum-700">{loc(product, 'name', lang)}</span>
                     <span className="rounded-full bg-rose-100 px-2.5 py-1 text-sm font-semibold text-plum-600">× {quantity}</span>
                   </Link>
                 </li>

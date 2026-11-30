@@ -14,6 +14,8 @@ const Shop = lazy(() => import('./pages/Shop'))
 const ProductPage = lazy(() => import('./pages/ProductPage'))
 const Packages = lazy(() => import('./pages/Packages'))
 const PackagePage = lazy(() => import('./pages/PackagePage'))
+const HammamRitual = lazy(() => import('./pages/HammamRitual'))
+const Returns = lazy(() => import('./pages/Returns'))
 const Cart = lazy(() => import('./pages/Cart'))
 const Checkout = lazy(() => import('./pages/Checkout'))
 const OrderSuccess = lazy(() => import('./pages/OrderSuccess'))
@@ -28,6 +30,7 @@ const OrderDetail = lazy(() => import('./pages/admin/OrderDetail'))
 const Products = lazy(() => import('./pages/admin/Products'))
 const AdminPackages = lazy(() => import('./pages/admin/Packages'))
 const PackageForm = lazy(() => import('./pages/admin/PackageForm'))
+const AdminResults = lazy(() => import('./pages/admin/Results'))
 const ProductForm = lazy(() => import('./pages/admin/ProductForm'))
 const Categories = lazy(() => import('./pages/admin/Categories'))
 const Settings = lazy(() => import('./pages/admin/Settings'))
@@ -69,6 +72,8 @@ function Routed() {
           <Route path="product/:slug" element={<ProductPage />} />
           <Route path="packages" element={<Packages />} />
           <Route path="package/:slug" element={<PackagePage />} />
+          <Route path="hammam-ritual" element={<HammamRitual />} />
+          <Route path="returns" element={<Returns />} />
           <Route path="cart" element={<Cart />} />
           <Route path="checkout" element={<Checkout />} />
           <Route path="order-success" element={<OrderSuccess />} />
@@ -85,6 +90,7 @@ function Routed() {
           <Route path="packages" element={<AdminPackages />} />
           <Route path="packages/new" element={<PackageForm />} />
           <Route path="packages/:id" element={<PackageForm />} />
+          <Route path="results" element={<AdminResults />} />
           <Route path="categories" element={<Categories />} />
           <Route path="settings" element={<Settings />} />
         </Route>

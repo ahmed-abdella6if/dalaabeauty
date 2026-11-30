@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { Save, Store, Truck, MessageCircle, Wallet, FileText, Share2, Phone, Languages, ImagePlus, ExternalLink, RotateCcw } from 'lucide-react'
+import { Save, Store, Truck, MessageCircle, Wallet, Undo2, FileText, Share2, Phone, Languages, ImagePlus, ExternalLink, RotateCcw } from 'lucide-react'
 import { toast } from 'sonner'
 import { useLang } from '../../context/LanguageContext'
 import { useStore } from '../../context/StoreContext'
@@ -17,6 +17,7 @@ const TABS = [
   ['shipping', Truck],
   ['whatsapp', MessageCircle],
   ['payment', Wallet],
+  ['returns', Undo2],
   ['template', FileText],
   ['social', Share2],
   ['contact', Phone],
@@ -160,6 +161,8 @@ export default function Settings() {
         whatsapp_template: s.whatsapp_template || DEFAULT_TEMPLATE,
         payment_note_ar: s.payment_note_ar?.trim() || null,
         payment_note_en: s.payment_note_en?.trim() || null,
+        returns_policy_ar: s.returns_policy_ar?.trim() || null,
+        returns_policy_en: s.returns_policy_en?.trim() || null,
         facebook_url: s.facebook_url?.trim() || '',
         instagram_url: s.instagram_url?.trim() || '',
         tiktok_url: s.tiktok_url?.trim() || '',
@@ -343,6 +346,20 @@ export default function Settings() {
             </FormField>
             <FormField label={t('admin.settings.payment.noteEn')}>
               <textarea className="input" rows={3} dir="ltr" maxLength={500} {...bind('payment_note_en')} />
+            </FormField>
+          </div>
+        </Card>
+      )}
+
+      {tab === 'returns' && (
+        <Card title={t('admin.settings.tabs.returns')}>
+          <p className="-mt-2 mb-4 text-sm text-plum-400">{t('admin.settings.returns.hint')}</p>
+          <div className="grid gap-4">
+            <FormField label={t('admin.settings.returns.ar')}>
+              <textarea className="input leading-relaxed" rows={8} dir="rtl" maxLength={4000} {...bind('returns_policy_ar')} />
+            </FormField>
+            <FormField label={t('admin.settings.returns.en')}>
+              <textarea className="input leading-relaxed" rows={8} dir="ltr" maxLength={4000} {...bind('returns_policy_en')} />
             </FormField>
           </div>
         </Card>

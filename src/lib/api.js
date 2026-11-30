@@ -118,6 +118,10 @@ export async function placeOrder(customer, items, language) {
   return data
 }
 
+export async function fetchClientResults() {
+  return must(await supabase.from('client_results').select('*').eq('is_active', true).order('sort_order').order('created_at', { ascending: false }))
+}
+
 // ---------------------------------------------------------------- admin
 export async function checkIsAdmin() {
   const { data, error } = await supabase.rpc('is_admin')
@@ -146,6 +150,10 @@ export async function fetchAdminPackages() {
 
 export async function fetchAdminPackage(id) {
   return must(await supabase.from('packages').select(PACKAGE_SELECT).eq('id', id).maybeSingle())
+}
+
+export async function fetchAdminClientResults() {
+  return must(await supabase.from('client_results').select('*').order('sort_order').order('created_at', { ascending: false }))
 }
 
 export async function fetchOrders({ status, phone, from, to, page = 0, pageSize = 20 } = {}) {

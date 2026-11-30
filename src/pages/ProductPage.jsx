@@ -199,7 +199,7 @@ export default function ProductPage() {
       </nav>
 
       <div className="container-page grid gap-8 lg:grid-cols-2 lg:gap-14">
-        <div className="relative">
+        <div className="relative min-w-0">
           <Gallery images={product.images} name={name} />
           {pct > 0 && (
             <span className="absolute start-4 top-4 rounded-full bg-plum-600 px-3 py-1.5 text-xs font-semibold text-cream-50">
@@ -208,7 +208,7 @@ export default function ProductPage() {
           )}
         </div>
 
-        <div className="flex flex-col">
+        <div className="flex min-w-0 flex-col">
           {product.category && (
             <Link to={`/shop?category=${product.category.slug}`} className="eyebrow w-fit">
               {loc(product.category, 'name', lang)}
@@ -267,7 +267,14 @@ export default function ProductPage() {
 
           <div className="mt-6">
             {loc(product, 'description', lang) && <InfoBlock title={t('product.description')} defaultOpen>{loc(product, 'description', lang)}</InfoBlock>}
-            {loc(product, 'usage', lang) && <InfoBlock title={t('product.usage')}>{loc(product, 'usage', lang)}</InfoBlock>}
+            {loc(product, 'usage', lang) && (
+              <InfoBlock title={t('product.usage')}>
+                {loc(product, 'usage', lang)}
+                <Link to="/hammam-ritual" className="mt-3 flex w-fit items-center gap-1.5 text-sm font-medium text-plum-600 underline-offset-4 hover:underline">
+                  ✦ {t('ritual.fullGuide')}
+                </Link>
+              </InfoBlock>
+            )}
             {loc(product, 'ingredients', lang) && <InfoBlock title={t('product.ingredients')}>{loc(product, 'ingredients', lang)}</InfoBlock>}
             <InfoBlock title={t('product.info')}>
               <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-2">

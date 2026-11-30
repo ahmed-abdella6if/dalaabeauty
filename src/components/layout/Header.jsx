@@ -14,6 +14,7 @@ export const NAV = [
   { to: '/', key: 'home', end: true },
   { to: '/shop', key: 'shop' },
   { to: '/packages', key: 'packages' },
+  { to: '/hammam-ritual', key: 'ritual', mobileOnly: true },
   { to: '/#categories', key: 'categories' },
   { to: '/#why', key: 'about' },
   { to: '/#contact', key: 'contact' },
@@ -83,7 +84,7 @@ export default function Header() {
 
           <nav className="hidden lg:mx-auto lg:block" aria-label="main">
             <ul className="flex items-center gap-1">
-              {NAV.map((item) => (
+              {NAV.filter((item) => !item.mobileOnly).map((item) => (
                 <li key={item.key}>
                   <NavLink
                     to={item.to}

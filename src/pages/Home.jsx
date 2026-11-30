@@ -3,6 +3,7 @@ import { useSeo } from '../hooks/useSeo'
 import { useAsync } from '../hooks/useAsync'
 import { fetchPackages, fetchProducts } from '../lib/api'
 import Hero from '../components/home/Hero'
+import ClientResults from '../components/home/ClientResults'
 import ProductRail from '../components/home/ProductRail'
 import { CategoriesSection, WhySection, HammamPromo, Testimonials, SocialSection, ContactSection, ViewAllLink } from '../components/home/Sections'
 import { SectionHeading } from '../components/ui/Ornaments'
@@ -62,6 +63,7 @@ export default function Home() {
       <CategoriesSection products={products} />
       <WhySection />
       <HammamPromo />
+      <ClientResults />
       <Testimonials />
       <SocialSection />
       <ContactSection />

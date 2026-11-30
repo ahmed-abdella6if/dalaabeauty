@@ -3,7 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 import { ShoppingBag, Truck, PhoneCall, Check, PackageX, Gift } from 'lucide-react'
 import { toast } from 'sonner'
 import { useLang } from '../context/LanguageContext'
-import { useCart } from '../context/CartContext'
+import { useCart, MAX_PER_ITEM } from '../context/CartContext'
 import { useSeo } from '../hooks/useSeo'
 import { useAsync } from '../hooks/useAsync'
 import { fetchPackageBySlug, fetchPackages } from '../lib/api'
@@ -63,7 +63,7 @@ export default function PackagePage() {
   }
 
   const inCart = items.find((i) => i.kind === 'package' && i.id === pkg.id)?.quantity || 0
-  const available = Math.max(0, pkg.stock - inCart)
+  const available = Math.max(0, Math.min(pkg.stock, MAX_PER_ITEM) - inCart)
   const soldOut = pkg.stock <= 0
   const pct = discountPercent(pkg)
   const saving = pkg.discount_price != null ? pkg.price - pkg.discount_price : 0
@@ -71,7 +71,7 @@ export default function PackagePage() {
 
   function handleAdd(goCheckout = false) {
     if (soldOut) return
-    if (available <= 0) return toast.error(t('product.maxStock', { n: pkg.stock }))
+    if (available <= 0) return toast.error(t('product.maxStock', { n: Math.min(pkg.stock, MAX_PER_ITEM) }))
     const q = Math.min(qty, available)
     add(pkg, q)
     if (goCheckout) return navigate('/checkout')

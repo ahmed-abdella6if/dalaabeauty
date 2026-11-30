@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { ShoppingBag, Trash2, X } from 'lucide-react'
-import { useCart } from '../../context/CartContext'
+import { useCart, MAX_PER_ITEM } from '../../context/CartContext'
 import { useLang } from '../../context/LanguageContext'
 import { useStore } from '../../context/StoreContext'
 import { effectivePrice, formatPrice, loc } from '../../lib/format'
@@ -56,7 +56,7 @@ export function CartLine({ item, compact = false }) {
           {formatPrice(effectivePrice(item), lang)}
         </span>
         <div className="mt-auto flex items-center justify-between gap-2 pt-2">
-          <QuantitySelector size="sm" value={item.quantity} max={Math.max(1, item.stock ?? 99)} onChange={(q) => setQuantity(item.key, q)} />
+          <QuantitySelector size="sm" value={item.quantity} max={Math.max(1, Math.min(MAX_PER_ITEM, item.stock ?? MAX_PER_ITEM))} onChange={(q) => setQuantity(item.key, q)} />
           <span className="font-semibold text-plum-700">{formatPrice(effectivePrice(item) * item.quantity, lang)}</span>
         </div>
       </div>

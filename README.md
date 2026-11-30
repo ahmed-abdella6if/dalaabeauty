@@ -15,6 +15,7 @@ Cash on delivery only — there is **no online payment** anywhere in the code.
    3. `supabase/migrations/20261127000003_packages_payment.sql` — packages (bundles) and the payment-method / payment-note fields.
    4. `supabase/migrations/20261129000004_confirmation_wording.sql` — confirmation by WhatsApp or phone call in the default texts.
    5. `supabase/migrations/20261130000005_content_results_returns.sql` — final product texts & prices, the “باكدج دلع” package, the returns policy and the customer-results gallery.
+   6. `supabase/migrations/20261130000006_security_fixes.sql` — stock reserved on confirmation, 10-per-item cap, least-privilege grants.
 
 3. **Create your admin account**
    - Authentication → Users → **Add user** → enter your email + a strong password → tick **Auto Confirm User**.
@@ -25,7 +26,7 @@ Cash on delivery only — there is **no online payment** anywhere in the code.
      on conflict do nothing;
      ```
    - Only users in `public.admins` can open the dashboard. Any other login is rejected — by the database, not just the UI.
-4. Authentication → Sign In / Providers → **turn off "Allow new users to sign up"** (customers never need accounts).
+4. Authentication → Sign In / Providers → **turn off "Allow new users to sign up"** (customers never need accounts), and set the minimum password length to 10+.
 5. Project Settings → API → copy the **Project URL** and the **anon / publishable** key.
 
 > Never put the `service_role` key in this project. The site only needs the public anon key; all protection is done by Row Level Security.
@@ -82,8 +83,8 @@ Change them in one place: the `@theme` block at the top of `src/index.css`.
   - validates name, Egyptian mobile (`01[0125]xxxxxxxx`, `+20…` accepted and normalized), governorate, address lengths;
   - reads **prices, discounts and stock from the database** (any price sent by the browser is ignored);
   - computes the shipping fee from the governorate / default fee / free-shipping rule;
-  - locks the product rows, checks stock, decrements it, and stores the shipping fee actually applied.
-- Cancelling an order returns its quantities to stock automatically (and re-opening takes them again).
+  - checks stock is available (max 10 of any one item per order) and stores the shipping fee actually applied.
+- **Stock is taken when an order is confirmed**, not at checkout, so fake or abandoned orders cannot mark products as sold out. Moving an order back to new / contacting or cancelling it returns the stock; confirming is refused if stock has run out.
 - **Settings, shipping fees, social links, WhatsApp template**: public read (the site needs them), admin-only write.
 - **Images**: public bucket `product-images`; only admins can upload/delete. Images are resized and converted to WebP in the browser before upload.
 - Admin pages are code-split; customers never download the dashboard code.

@@ -69,7 +69,15 @@ export default function OrderDetail() {
       toast.success(t('admin.order.statusUpdated'), { description: t(`admin.status.${status}`) })
     } catch (e) {
       console.error(e)
-      toast.error(t('admin.saveError'))
+      if (String(e?.message).trim() === 'OUT_OF_STOCK') {
+        let d = {}
+        try {
+          d = JSON.parse(e.details)
+        } catch {
+          /* ignore */
+        }
+        toast.error(t('admin.order.outOfStock', { name: (lang === 'en' ? d.en : d.ar) || '', stock: d.stock ?? 0, needed: d.needed ?? '' }), { duration: 9000 })
+      } else toast.error(t('admin.saveError'))
     } finally {
       setSaving(false)
     }
@@ -239,6 +247,9 @@ export default function OrderDetail() {
         {/* status + notes */}
         <div className="space-y-6 lg:sticky lg:top-8">
           <Card title={t('admin.order.changeStatus')}>
+            <p className={`-mt-2 mb-3 text-xs ${order.stock_reserved ? 'text-emerald-700' : 'text-plum-400'}`}>
+              {order.stock_reserved ? `✓ ${t('admin.order.stockReserved')}` : t('admin.order.stockNotReserved')}
+            </p>
             <ul className="grid gap-1.5">
               {STATUSES.map((s) => {
                 const active = order.status === s

@@ -3,7 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 import { ChevronLeft, ChevronRight, ShoppingBag, Truck, PhoneCall, Check, PackageX, Plus, Leaf } from 'lucide-react'
 import { toast } from 'sonner'
 import { useLang } from '../context/LanguageContext'
-import { useCart } from '../context/CartContext'
+import { useCart, MAX_PER_ITEM } from '../context/CartContext'
 import { useSeo } from '../hooks/useSeo'
 import { useAsync } from '../hooks/useAsync'
 import { fetchProductBySlug, fetchProducts } from '../lib/api'
@@ -163,14 +163,14 @@ export default function ProductPage() {
   }
 
   const inCart = items.find((i) => i.id === product.id)?.quantity || 0
-  const available = Math.max(0, product.stock - inCart)
+  const available = Math.max(0, Math.min(product.stock, MAX_PER_ITEM) - inCart)
   const soldOut = product.stock <= 0
   const pct = discountPercent(product)
 
   function handleAdd(goCheckout = false) {
     if (soldOut) return
     if (available <= 0) {
-      toast.error(t('product.maxStock', { n: product.stock }))
+      toast.error(t('product.maxStock', { n: Math.min(product.stock, MAX_PER_ITEM) }))
       return
     }
     const q = Math.min(qty, available)

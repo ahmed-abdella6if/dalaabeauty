@@ -5,6 +5,10 @@ import { track } from '../lib/analytics'
 const CartContext = createContext(null)
 const STORAGE_KEY = 'dalaa.cart.v1'
 
+/** Max of one product/package per order — the database enforces the same limit. */
+export const MAX_PER_ITEM = 10
+const limitFor = (stock) => Math.max(0, Math.min(MAX_PER_ITEM, Number(stock ?? MAX_PER_ITEM)))
+
 /** A cart line is a product or a package. `key` = kind:id keeps them apart. */
 export const cartKey = (item) => `${item.kind === 'package' ? 'package' : 'product'}:${item.id}`
 
@@ -60,7 +64,7 @@ export function CartProvider({ children }) {
     const snap = snapshot(product)
     setItems((prev) => {
       const existing = prev.find((i) => i.key === snap.key)
-      const max = Math.max(0, Number(product.stock ?? 99))
+      const max = limitFor(product.stock)
       if (existing) {
         return prev.map((i) => (i.key === snap.key ? { ...i, ...snap, quantity: Math.min(max, i.quantity + quantity) } : i))
       }
@@ -72,7 +76,7 @@ export function CartProvider({ children }) {
   const setQuantity = useCallback((key, quantity) => {
     setItems((prev) =>
       prev
-        .map((i) => (i.key === key ? { ...i, quantity: Math.max(0, Math.min(quantity, i.stock ?? 99)) } : i))
+        .map((i) => (i.key === key ? { ...i, quantity: Math.max(0, Math.min(quantity, limitFor(i.stock))) } : i))
         .filter((i) => i.quantity > 0),
     )
   }, [])
@@ -96,7 +100,7 @@ export function CartProvider({ children }) {
           changed = true
           continue
         }
-        const quantity = Math.min(i.quantity, p.stock)
+        const quantity = Math.min(i.quantity, limitFor(p.stock))
         if (quantity !== i.quantity) changed = true
         next.push({ ...snapshot(p), quantity })
       }
